@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "robosync-sensors"
+version = "0.1.0"
+description = "Record, align and replay timestamped NumPy sensor streams with optional RoboSHM support"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+dependencies = ["numpy>=1.21.5"]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.scripts]
+robosync-sensors = "robosync.cli:main"
+
+[project.urls]
+Repository = "https://github.com/itao031016/RoboSync"
+
+[tool.setuptools.packages.find]
+where = ["src"]

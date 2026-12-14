@@ -1,0 +1,29 @@
+name: Tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      matrix:
+        include:
+          - python: '3.10'
+            numpy: 'numpy==1.26.4'
+          - python: '3.13'
+            numpy: 'numpy>=2.2,<3'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install '.[test]' "${{ matrix.numpy }}"
+      - run: python -m pytest -q
+      - run: |
+          robosync-sensors demo recordings/demo
+          robosync-sensors inspect recordings/demo
+      - run: python -m pip install 'git+https://github.com/itao031016/RoboSHM.git@eb0a49dd0a1a4261f502add641d57687c7e6339a'
+      - run: python examples/roundtrip.py

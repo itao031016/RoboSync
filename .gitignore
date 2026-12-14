@@ -1,0 +1,14 @@
+.venv/
+*.egg-info/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+build/
+dist/
+*.ring
+.env*
+.vscode/
+
+.ruff_cache/
+recordings/
+*.npz
